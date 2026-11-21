@@ -43,6 +43,7 @@ public class BulkDeleteArticlesService {
 
         // DB unprocessed + nicht gefundene Ids (Artikel).
         unprocessed.addAll(notFound);
+        // TODO: clean up dependent data (timelines, images, etc.) in a future version.
         return new BulkDeleteResponseDTO(unprocessed);
     }
 }
