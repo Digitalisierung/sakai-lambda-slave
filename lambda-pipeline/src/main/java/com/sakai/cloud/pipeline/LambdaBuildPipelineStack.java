@@ -101,6 +101,7 @@ public class LambdaBuildPipelineStack extends Stack {
 
     private Pipeline createBackendPipeline(Bucket pipelineArtifactBucket, PipelineProject codeBuildProject, Role pipelineRole) {
         Artifact sourceOutput = new Artifact("BackendSourceOutputArtifact");
+        String connectionArn = StringParameter.valueForStringParameter(this, stageConfig.connectionArnString());
 
         GitPushFilter gitPushFilter = GitPushFilter.builder()
                 .branchesIncludes(List.of(stageConfig.branch()))
@@ -113,9 +114,10 @@ public class LambdaBuildPipelineStack extends Stack {
                         .owner(ORGANISATION)
                         .repo(REPO)
                         .branch(stageConfig.branch())
-                        .connectionArn(stageConfig.connectionArn())
+                        .connectionArn(connectionArn)
                         .output(sourceOutput)
-                        .build()))
+                        .build())
+                )
                 .build();
 
         StageOptions buildStage = StageOptions.builder()
@@ -154,18 +156,6 @@ public class LambdaBuildPipelineStack extends Stack {
                 .resources(List.of(codebuildProject.getProjectArn()))
                 .build();
 
-        // Berechtigung, um zu deployen.
-//        PolicyStatement deployPermissions = PolicyStatement.Builder.create()
-//                .effect(Effect.ALLOW)
-//                .actions(List.of(
-//                        "lambda:GetFunction",
-//                        "lambda:GetFunctionConfiguration",
-//                        "lambda:UpdateFunctionConfiguration",
-//                        "lambda:UpdateFunctionCode"
-//                ))
-//                .resources(List.of("*"))
-//                .build();
-
         // Berechtigung, um eine Berechtigung zuzuweisen.
         PolicyStatement passPermissionToCodeBuild = PolicyStatement.Builder.create()
                 .effect(Effect.ALLOW)
@@ -182,7 +172,6 @@ public class LambdaBuildPipelineStack extends Stack {
 
         pipelineRole.addToPolicy(startCodeBuildPermissions);
         pipelineRole.addToPolicy(passPermissionToCodeBuild);
-//        pipelineRole.addToPolicy(deployPermissions);
 
         return pipelineRole;
     }

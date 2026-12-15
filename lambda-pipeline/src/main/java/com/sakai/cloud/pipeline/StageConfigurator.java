@@ -14,7 +14,7 @@ import java.util.List;
 public record StageConfigurator(
         String stageName,
         String branch,
-        String connectionArn,
+        String connectionArnString,
         RemovalPolicy removalPolicy,
         Boolean dynamoDbPitrEnabled,
         Boolean apiGatewayDataTraceEnabled,
@@ -27,10 +27,10 @@ public record StageConfigurator(
 ) {
     private static final Logger LOGGER = LoggerFactory.getLogger(StageConfigurator.class);
 
-    private static final String CONNECTION_ARN_DEV_ACCOUNT = "arn:aws:codeconnections:eu-central-1:672296383273:connection/928fe30b-f26c-4070-9ca3-31ad39780b4f";
-    private static final String CONNECTION_ARN_TEST_ACCOUNT = "";
-    private static final String CONNECTION_ARN_PROD_ACCOUNT = "";
-    private static final String CONNECTION_ARN_SANDBOX_ACCOUNT = "arn:aws:codeconnections:eu-central-1:315735600242:connection/5b463871-e022-42cc-831b-be409b55e94b";
+    private static final String CONNECTION_ARN_STRING_DEV_ACCOUNT = "/sakai/Dev/github/connection-arn";
+    private static final String CONNECTION_ARN_STRING_TEST_ACCOUNT = "";
+    private static final String CONNECTION_ARN_STRING_PROD_ACCOUNT = "";
+    private static final String CONNECTION_ARN_STRING_SANDBOX_ACCOUNT = "/sakai/local-env/github/connection-arn";
 
     /**
      * Erstellt einen StageConfigurator für einen der vordefinierten Stages (dev, test, prod).
@@ -44,7 +44,7 @@ public record StageConfigurator(
             case "dev", "Dev", "DEV" -> new StageConfigurator(
                     "Dev",
                     "develop",
-                    CONNECTION_ARN_DEV_ACCOUNT,
+                    CONNECTION_ARN_STRING_DEV_ACCOUNT,
                     RemovalPolicy.DESTROY,
                     false,
                     true,
@@ -58,7 +58,7 @@ public record StageConfigurator(
             case "test", "Test", "TEST" -> new StageConfigurator(
                     "Test",
                     "not-defined",
-                    CONNECTION_ARN_TEST_ACCOUNT,
+                    CONNECTION_ARN_STRING_TEST_ACCOUNT,
                     RemovalPolicy.RETAIN,
                     true,
                     false,
@@ -72,7 +72,7 @@ public record StageConfigurator(
             case "prod", "Prod", "PROD" -> new StageConfigurator(
                     "Prod",
                     "main",
-                    CONNECTION_ARN_PROD_ACCOUNT,
+                    CONNECTION_ARN_STRING_PROD_ACCOUNT,
                     RemovalPolicy.RETAIN,
                     true,
                     false,
@@ -102,7 +102,7 @@ public record StageConfigurator(
         return new StageConfigurator(
                 "local-env",
                 branch,
-                CONNECTION_ARN_SANDBOX_ACCOUNT,
+                CONNECTION_ARN_STRING_SANDBOX_ACCOUNT,
                 RemovalPolicy.DESTROY,
                 false,
                 true,
