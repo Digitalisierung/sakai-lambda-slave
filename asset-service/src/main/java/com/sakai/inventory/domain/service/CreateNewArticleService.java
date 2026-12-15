@@ -87,20 +87,20 @@ public class CreateNewArticleService {
                         .build()
                 );
             }
-            AttributeValue active = map.get("isActive");
-            if (active == null || active.bool() == null) {
-                map.put("isActive", AttributeValue.builder()
-                        .bool(false)
-                        .build()
-                );
-            }
-            AttributeValue featured = map.get("isFeatured");
-            if (featured == null || featured.bool() == null) {
-                map.put("isFeatured", AttributeValue.builder()
-                        .bool(false)
-                        .build()
-                );
-            }
+//            AttributeValue active = map.get("isActive");
+//            if (active == null || active.bool() == null) {
+//                map.put("isActive", AttributeValue.builder()
+//                        .bool(false)
+//                        .build()
+//                );
+//            }
+//            AttributeValue featured = map.get("isFeatured");
+//            if (featured == null || featured.bool() == null) {
+//                map.put("isFeatured", AttributeValue.builder()
+//                        .bool(false)
+//                        .build()
+//                );
+//            }
             AttributeValue catalogId = map.get("catalogId");
             if (catalogId == null || catalogId.s() == null || catalogId.s().isBlank()) {
                 map.put("catalogId", AttributeValue.builder()
