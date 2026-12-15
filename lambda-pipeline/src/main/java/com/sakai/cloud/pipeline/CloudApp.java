@@ -40,7 +40,7 @@ public class CloudApp {
 
         // Lambda Pipeline
         StackProps backendServiceStackProps = StackProps.builder()
-                .description("SAKAI Service. Pipeline fur Lambda Deploy — Inventory Management System.")
+                .description("SAKAI Service. Pipeline fur JAR (Lambda) Deploy. Kachi Kanri Samurai — Inventory Management System.")
                 .env(env)
                 .build();
 

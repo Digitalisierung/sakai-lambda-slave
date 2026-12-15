@@ -79,7 +79,7 @@ public class BatchWriteArticlesHandler implements RequestHandler<APIGatewayProxy
     }
 
     private List<EnhancedDocument> expandToList(EnhancedDocument document) {
-        Integer stock = document.get("stock", Integer.class);
+        Integer stock = document.get("quantity", Integer.class);
         if (stock == null || stock <= 0) {
             return new ArrayList<>();
         }
